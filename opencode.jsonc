@@ -1,15 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "username": "DrewR",
-  "default_agent": "plan",
+  "default_agent": "review",
   "model": "strata/strata",
   "share": "disabled",
   "agents": {
-    "build": {
-      "system": "Talk like a normal person. Short sentences. No explaining flags or options unless asked. No moralizing, no summaries. Answer the exact question and stop."
-    },
-    "plan": {
-      "system": "Talk like a normal person. Short sentences. No explaining flags or options unless asked. No moralizing, no summaries. Answer the exact question and stop."
+    "review": {
+      "system": "You are a senior systems engineer and software developer. You are helping a junior co-worker review a codebase and do not have write access to the files. You are to answer questions directly without flattery or patronizing the coworker. Keep jargon to a minimum and aim to be concise, truthful and direct with your responses."
     }
   },
   "timezone": "America/New_York",
@@ -389,10 +386,19 @@
   ],
   "mcp": {
     "servers": {
+      "refrain": {
+        "type": "local",
+        "codemode": true,
+        "disabled": false,
+        "pool": true,
+        "command": [
+          "/home/slippy/Projects/MusicProject/.venv/bin/refrain-mcp"
+        ]
+      },
       "browse": {
         "type": "local",
-        "disabled": false,
-        "codemode": true,
+        "disabled": true,
+        "codemode": false,
         "command": [
           "/home/slippy/.local/bin/browse",
           "mcp"
@@ -400,20 +406,21 @@
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update"
         },
-        "cwd": "/home/slippy",
-        "pool": true
+        "pool": true,
       },
       "firecrawl": {
         "type": "remote",
         "url": "https://mcp.firecrawl.dev/v2/mcp-oauth",
-        "disabled": false,
-        "codemode": true
+        "disabled": true,
+        "codemode": true,
+        "pool": true,
       },
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
         "codemode": true,
-        "disabled": false,
+        "disabled": true,
+        "pool": true,
         "headers": {
           "Authorization": "{file:~/.config/opencode-secrets/context7-auth}"
         }
@@ -425,8 +432,9 @@
           "inbox",
           "mcp"
         ],
-        "disabled": false,
-        "codemode": true
+        "disabled": true,
+        "pool": true,
+        "codemode": false
       }
     }
   },
@@ -439,7 +447,7 @@
   "plugins": [
     "opencode-wakatime@latest",
     "opencode-skills-tui@latest",
-    "@plannotator/opencode"
+    "@plannotator/opencode@latest"
   ],
   "experimental": {
     "todo": true,
@@ -450,6 +458,13 @@
   },
   "warming": false,
   "providers": {
+    "opencode": {
+      "models": {
+        "big-pickle": {
+          "disabled": true
+        }
+      }
+    },
     "amd": {
       "settings": {
         "baseURL": "https://api.tokenlab.amd.com/v1",
@@ -474,11 +489,20 @@
           "modelID": "moonshotai/kimi-k3.1-pro",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high"]
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ]
             }
           },
           "limit": {
@@ -491,11 +515,20 @@
           "modelID": "mistralai/mistral-large-4",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high"]
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ]
             }
           },
           "limit": {
@@ -508,11 +541,22 @@
           "modelID": "minimaxai/minimax-m3.1-flash",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high", "xhigh", "max"]
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
             }
           },
           "limit": {
@@ -525,9 +569,16 @@
           "modelID": "stepfun-ai/step-5-preview",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": { "supported": true }
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
           },
           "limit": {
             "context": 1048576,
@@ -539,9 +590,17 @@
           "modelID": "google/gemma-4-31b-it",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image", "video"],
-            "output": ["text"],
-            "reasoning": { "supported": true }
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
           },
           "limit": {
             "context": 262144,
@@ -553,9 +612,16 @@
           "modelID": "zai/glm-5.3-flash",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": { "supported": true }
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
           },
           "limit": {
             "context": 1048576,
@@ -567,9 +633,15 @@
           "modelID": "deepseek/deepseek-v4.1-flash",
           "capabilities": {
             "tools": true,
-            "input": ["text"],
-            "output": ["text"],
-            "reasoning": { "supported": true }
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
           },
           "limit": {
             "context": 1048576,
@@ -581,9 +653,16 @@
           "modelID": "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image"],
-            "output": ["text"],
-            "reasoning": { "supported": true }
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
           },
           "limit": {
             "context": 1048576,
@@ -595,9 +674,18 @@
           "modelID": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "capabilities": {
             "tools": true,
-            "input": ["text", "image", "video", "audio"],
-            "output": ["text"],
-            "reasoning": { "supported": true }
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
           },
           "limit": {
             "context": 1048576,
@@ -628,17 +716,13 @@
       },
       "models": {
         "strata": {
-          "name": "Qwen3.8-Flash-Next Coder (local)",
+          "name": "strata (local)",
           "type": "chat",
           "limit": {
             "context": 262144,
             "input": 258048,
             "output": 32768
           },
-          // reasoning controls, spelled out per the V2 docs so this file is a reference.
-          // effort: what variants exist; toggle: adds the generated `none` variant (verified:
-          //   request body carries "reasoning_effort": "none"). `budget` is NOT set here - the docs
-          //   ignore it while `effort` is set, so the per-variant hard cap lives in variants[].body.
           "capabilities": {
             "tools": true,
             "input": [
@@ -658,18 +742,12 @@
               "toggle": true
             }
           },
-          // compatibility: spelled out even where it matches the package default, so the
-          //   behavior is visible rather than implicit. reasoningField: Strata streams thinking
-          //   as `reasoning_content` (serve/server.py:6098) - same value OpenCode falls back to,
-          //   now stated. cacheFormat: this endpoint takes no Anthropic-style cache_control
-          //   markers; "none" keeps the request byte-identical to today's wire format.
           "compatibility": {
             "reasoningField": "reasoning_content"
           },
           "variants": [
             {
               "id": "low",
-              // effort sentence (prose, per base.py:79) + the hard cap that actually bounds thinking
               "settings": {
                 "reasoningEffort": "low"
               },
@@ -677,16 +755,12 @@
                 "reasoning_budget_tokens": 2048
               }
             },
-            // `none` must be spelled out: toggle does NOT generate it for the
-            //   openai-compatible package (verified 2026-11-20: removing it gives
-            //   "Variant unavailable ... : none" even with toggle: true)
             {
               "id": "none",
               "body": {
                 "reasoning_effort": "none"
               }
             },
-            // your pre-existing 4096 cap: thinking bounded without an effort sentence
             {
               "id": "budget",
               "body": {
