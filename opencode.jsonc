@@ -44,7 +44,7 @@
     {
       "action": "tool.use",
       "resource": "shell:*",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "tool.use",
@@ -261,27 +261,27 @@
     {
       "action": "shell",
       "resource": "gh *",
-      "effect": "deny"
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "git status *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "git clone *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "git pull *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "git diff *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
@@ -291,12 +291,12 @@
     {
       "action": "shell",
       "resource": "git commit *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "git add *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
@@ -388,8 +388,8 @@
     "servers": {
       "refrain": {
         "type": "local",
-        "codemode": true,
-        "disabled": false,
+        "codemode": false,
+        "disabled": true,
         "pool": true,
         "command": [
           "/home/slippy/Projects/MusicProject/.venv/bin/refrain-mcp"
@@ -412,13 +412,13 @@
         "type": "remote",
         "url": "https://mcp.firecrawl.dev/v2/mcp-oauth",
         "disabled": true,
-        "codemode": true,
+        "codemode": false,
         "pool": true,
       },
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
-        "codemode": true,
+        "codemode": false,
         "disabled": true,
         "pool": true,
         "headers": {
