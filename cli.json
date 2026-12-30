@@ -1,8 +1,8 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "opencode",
-    "mode": "system"
+    "name": "catppuccin-macchiato",
+    "mode": "light"
   },
   "diffs": {
     "wrap": "word",
@@ -17,13 +17,13 @@
   "mouse": true,
   "prompt": {
     "editor": true,
-    "paste": "full",
+    "paste": "compact",
     "image_preview": true
   },
   "session": {
-    "sidebar": "hide",
+    "sidebar": "auto",
     "scrollbar": true,
-    "thinking": "show",
+    "thinking": "hide",
     "markdown": "rendered",
     "grouping": "auto",
     "image_preview": true,
@@ -40,8 +40,8 @@
   },
   "tabs": {
     "enabled": true,
-    "scope": "global",
-    "layout": "vertical",
+    "scope": "cwd",
+    "layout": "horizontal",
     "indicators": "status",
     "mode": "auto"
   },
@@ -53,13 +53,16 @@
   "debug": {
     "devtools": true,
     "turn_tokens": "verbose",
-    "timing": false
+    "timing": true
   },
   "highlights": true,
   "experimental": {
     "new-designs": true,
     "client-mcp": true,
-    "session-find": true
+    "session-find": true,
+    "rich_media": true,
+    "compaction_fold": true,
+    "terminal-results": true
   },
   "keybinds": {
     "leader": "ctrl+x",
